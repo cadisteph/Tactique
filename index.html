@@ -65,9 +65,9 @@
         
         /* Classes de visibilité pour la Synthèse des Risques */
         .risk-line { display: block; margin-bottom: 2px; }
-        .risk-taken { color: #4ade80; font-weight: 600; }  /* Vert : Risque couvert */
-        .risk-danger { color: #f87171; font-weight: 600; } /* Rouge : Alerte orpheline */
-        .risk-none { color: #94a3b8; opacity: 0.6; }        /* Gris/Blanc opaque : Néant */
+        .risk-taken { color: #4ade80; font-weight: 600; }
+        .risk-danger { color: #f87171; font-weight: 600; }
+        .risk-none { color: #94a3b8; opacity: 0.6; }
         
         .loading { font-style: italic; color: #94a3b8; font-size: 0.8rem; }
     </style>
@@ -161,7 +161,6 @@ function actionMicro() {
 }
 
 function parseAndColorizeRisks(rawText) {
-    // Nettoie et fragmente le bloc de texte brut renvoyé par l'IA en lignes exploitables
     let cleanText = rawText.replace(/ \| /g, "\n");
     let lines = cleanText.split(/\n|<br>/);
     let outputHTML = "";
@@ -170,21 +169,17 @@ function parseAndColorizeRisks(rawText) {
         let trimmed = line.trim();
         if (!trimmed) return;
 
-        // Cas 1 : Le risque n'existe pas (Néant) -> Couleur Blanche estompée
         if (trimmed.toLowerCase().includes('néant')) {
             outputHTML += `<span class="risk-line risk-none">${trimmed}</span>`;
         } 
-        // Cas 2 : Le risque est maîtrisé -> Devient Vert
         else if (trimmed.includes('[OK]')) {
             let processed = trimmed.replace('[OK]', '').trim();
             outputHTML += `<span class="risk-line risk-taken">🟢 ${processed}</span>`;
         } 
-        // Cas 3 : Le risque est non couvert -> Devient Rouge Alerte
         else if (trimmed.includes('[ALERT]')) {
             let processed = trimmed.replace('[ALERT]', '').trim();
             outputHTML += `<span class="risk-line risk-danger">🔴 ${processed}</span>`;
         } 
-        // Cas générique de repli
         else {
             outputHTML += `<span class="risk-line">${trimmed}</span>`;
         }
@@ -193,8 +188,6 @@ function parseAndColorizeRisks(rawText) {
     return outputHTML;
 }
 
-
-    
 async function genererAnalyseOpenRouter() {
     const key = document.getElementById('apiKey').value.trim();
     const sit = document.getElementById('sitIn').value.trim();
@@ -252,13 +245,22 @@ async function genererAnalyseOpenRouter() {
         }
 
         const data = await response.json();
+        console.log("Réponse brute OpenRouter :", data);
+
         const msg = data?.choices?.[0]?.message || {};
-        let rawContent = (msg.content || "").trim();
+        let rawContent = (
+            msg.content ||
+            msg.reasoning ||
+            msg.reasoning_content ||
+            ""
+        ).trim();
 
-        // Nettoyage des balises markdown ```json ... ```
-        rawContent = rawContent.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/i, "").trim();
+        rawContent = rawContent
+            .replace(/^```json\s*/i, "")
+            .replace(/^```\s*/i, "")
+            .replace(/\s*```$/i, "")
+            .trim();
 
-        // Extraction du bloc JSON si du texte parasite entoure l'objet
         const firstBrace = rawContent.indexOf("{");
         const lastBrace = rawContent.lastIndexOf("}");
         if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
@@ -290,8 +292,6 @@ async function genererAnalyseOpenRouter() {
     }
 }
 
-
-    
 function copierSynthese() {
     const sit = document.getElementById('sitIn').value.trim();
     if (!sit) { alert("Rien à copier."); return; }
