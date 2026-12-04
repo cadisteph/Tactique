@@ -24,53 +24,55 @@
             --card-m: #334155; --card-r: #111827; --card-p: #0f4c5c; --text: #f8fafc;
         }
         * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-app); color: var(--text); margin: 0; padding: 8px; padding-bottom: 60px; }
-        header { text-align: center; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 6px; }
-        header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 1px; color: #ef4444; font-weight: 800; }
-        header p { margin: 2px 0 0 0; font-size: 0.75rem; color: #94a3b8; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-app); color: var(--text); margin: 0; padding: 10px; padding-bottom: 64px; }
+        header { text-align: center; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+        header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 1px; color: #ef4444; font-weight: 800; }
+        header p { margin: 3px 0 0 0; font-size: 0.78rem; color: #94a3b8; }
         
-        .config { background: #1e293b; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 0.8rem; }
+        .config { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; border: 1px solid #334155; }
         .config label { display: block; margin-bottom: 4px; color: #94a3b8; }
-        .config input { background: #334155; border: 1px solid #475569; color: white; padding: 6px; border-radius: 4px; width: 100%; font-size: 0.85rem; }
+        .config input { background: #0f172a; border: 1px solid #475569; color: white; padding: 7px 9px; border-radius: 6px; width: 100%; font-size: 0.88rem; }
         
-        .box-s { background-color: var(--card-s); border-radius: 8px; padding: 10px; margin-bottom: 12px; border: 1px solid #334155; }
-        .box-s label { display: block; font-weight: bold; font-size: 0.8rem; margin-bottom: 6px; color: #cbd5e1; letter-spacing: 0.5px; }
+        .box-s { background-color: var(--card-s); border-radius: 8px; padding: 12px; margin-bottom: 14px; border: 1px solid #334155; }
+        .box-s label { display: block; font-weight: bold; font-size: 0.82rem; margin-bottom: 6px; color: #cbd5e1; letter-spacing: 0.5px; }
         
-        .input-group { display: flex; gap: 6px; margin-bottom: 8px; }
-        textarea { flex: 1; background-color: #0f172a; border: 1px solid #475569; border-radius: 6px; color: white; padding: 8px; font-size: 0.9rem; resize: none; min-height: 70px; }
+        .input-group { display: flex; gap: 6px; margin-bottom: 10px; }
+        textarea { flex: 1; background-color: #0f172a; border: 1px solid #475569; border-radius: 6px; color: white; padding: 10px; font-size: 0.92rem; line-height: 1.45; resize: vertical; min-height: 78px; }
         
-        .btn-action-input { background-color: #475569; border: none; width: 42px; border-radius: 6px; font-size: 1.1rem; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; }
+        .btn-action-input { background-color: #475569; border: none; width: 44px; border-radius: 6px; font-size: 1.1rem; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; }
         .btn-reset { background-color: #334155; color: #f1f5f9; }
         
         .btn-group-main { display: flex; gap: 8px; }
-        .btn-submit { flex: 2; background: linear-gradient(135deg, #dc2626, #991b1b); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
-        .btn-copy { flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .btn-submit { flex: 2; background: linear-gradient(135deg, #dc2626, #991b1b); color: white; border: none; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-copy { flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
         
-        .grid-aoiecl { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        @media (min-width: 640px) { .grid-aoiecl { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
-        @media (min-width: 1024px) { .grid-aoiecl { grid-template-columns: repeat(3, 1fr); } }
+        .grid-aoiecl { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 640px) { .grid-aoiecl { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+        @media (min-width: 1100px) { .grid-aoiecl { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
         
-        .card { border-radius: 8px; padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); display: flex; flex-direction: column; border-left: 4px solid transparent; }
-        .card h2 { margin: 0 0 6px 0; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.1); text-transform: uppercase; }
-        .card div { margin: 0; font-size: 0.85rem; line-height: 1.4; white-space: pre-line; color: #e2e8f0; flex: 1; }
+        .card { border-radius: 10px; padding: 14px; box-shadow: 0 3px 8px rgba(0,0,0,0.35); display: flex; flex-direction: column; border-left: 4px solid transparent; }
+        .card h2 { margin: 0 0 10px 0; font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.14); text-transform: uppercase; letter-spacing: 0.4px; }
+        .card div { margin: 0; font-size: 0.88rem; line-height: 1.55; color: #f1f5f9; flex: 1; word-break: break-word; }
+        .card div b, .card div strong { color: #ffffff; font-weight: 700; }
         
-        .c-a { background-color: var(--card-a); border-left-color: #ef4444; }
-        .c-o { background-color: var(--card-o); border-left-color: #f97316; }
-        .c-i { background-color: var(--card-i); border-left-color: #3b82f6; }
-        .c-e { background-color: var(--card-e); border-left-color: #10b981; }
-        .c-m { background-color: var(--card-m); border-left-color: #94a3b8; }
-        .c-c { background-color: var(--card-c); border-left-color: #eab308; }
-        .c-l { background-color: var(--card-l); border-left-color: #a855f7; }
-        .c-r { background-color: var(--card-r); border-left-color: #f43f5e; border: 1px dashed #475569; }
+        .c-a { background-color: var(--card-a); border-left-color: #f87171; }
+        .c-o { background-color: var(--card-o); border-left-color: #fb923c; }
+        .c-i { background-color: var(--card-i); border-left-color: #60a5fa; }
+        .c-e { background-color: var(--card-e); border-left-color: #34d399; }
+        .c-m { background-color: var(--card-m); border-left-color: #cbd5e1; }
+        .c-c { background-color: var(--card-c); border-left-color: #facc15; }
+        .c-l { background-color: var(--card-l); border-left-color: #c084fc; }
+        .c-r { background-color: var(--card-r); border-left-color: #fb7185; border: 1px dashed #475569; }
         .c-p { background-color: var(--card-p); border-left-color: #2dd4bf; grid-column: 1 / -1; }
         
         /* Classes de visibilité pour la Synthèse des Risques */
-        .risk-line { display: block; margin-bottom: 2px; }
+        .risk-line { display: block; margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid rgba(255,255,255,0.04); line-height: 1.45; }
+        .risk-line:last-child { border-bottom: none; margin-bottom: 0; }
         .risk-taken { color: #4ade80; font-weight: 600; }
         .risk-danger { color: #f87171; font-weight: 600; }
-        .risk-none { color: #94a3b8; opacity: 0.6; }
+        .risk-none { color: #94a3b8; opacity: 0.7; }
         
-        .loading { font-style: italic; color: #94a3b8; font-size: 0.8rem; }
+        .loading { font-style: italic; color: #cbd5e1; font-size: 0.85rem; }
     </style>
 </head>
 <body>
@@ -200,26 +202,26 @@ async function genererAnalyseOpenRouter() {
 
     SECTIONS_IDS.forEach(id => document.getElementById(`txt-${id}`).innerHTML = "<span class='loading'>Doctrine en cours d'application...</span>");
 
-    const systemPrompt = `Tu es un automate de commandement tactique pour les sapeurs-pompiers français (niveau Chef de Colonne / GOC 4). Tu analyses la situation opérationnelle et génères UNIQUEMENT un objet JSON valide (sans texte avant ni après, sans balises markdown) contenant exactement 9 clés : "a", "o", "i", "e", "m", "c", "l", "risques", "presse". Les valeurs sont des chaînes simples sans guillemets doubles internes (utilise des apostrophes ' ou guillemets simples) et sans saut de ligne réel (utilise \\n ou le séparateur |). Reste extrêmement technique, concis et militaire.
+    const systemPrompt = `Tu es un automate de commandement tactique pour les sapeurs-pompiers français (niveau Chef de Colonne / GOC 4). Tu analyses la situation opérationnelle avec précision, rigueur et richesse de détails tactiques, et tu génères UNIQUEMENT un objet JSON valide (sans texte avant ni après, sans balises markdown) contenant exactement 9 clés : "a", "o", "i", "e", "m", "c", "l", "risques", "presse".
+IMPORTANT : Pour que le JSON reste valide, n'utilise pas de guillemets doubles bruts à l'intérieur des textes (préfère l'apostrophe ' ou des guillemets simples) et n'insère pas de saut de ligne réel non échappé dans les valeurs (utilise \\n ou le séparateur |). Développe chaque point de manière complète, concrète et opérationnelle.
 
-    Instructions doctrinales impératives (GDO/GNR/GTO/RNAC français) :
-    "a": "PERSONNES: (Analyse risques/intox/bilan 30min) | ANIMAUX: (Risques) | BIENS: (Effondrement, propagations, fluides) | ENVIRONNEMENT: (Pollutions, rejets toxiques, vent/météo)",
-    "o": "Hiérarchie numérique des objectifs opérationnels (Limité à un maximum absolu de 4 objectifs prioritaires, ex: 1. Gérer les victimes - 2. Neutraliser l'incendie). Fixe des buts tactiques clairs.",
-    "i": "Idée de manœuvre liée directement aux objectifs de 'o' via sous-numérotation stricte (ex: 1-1, 1-2, 2-1). Précise le point d'effort.",
-    "e": "Ordre d'exécution sectorisé précis. Divise la manœuvre par Secteurs (ex: SECTEUR SAP, SECTEUR INCENDIE). Pour chaque secteur, attribue les AGRES nécessaires en combinant l'action chiffrée ET sa mission explicite concise entre parenthèses (ex: VSAV 1 (Action 1-1 : Bilan victime)).",
-    "m": "Dresse le bilan global quantitatif des engins REQUIS classés par secteurs, en appliquant STRICTEMENT le code couleur suivant sous forme de puces émojis : 🟢 SAP | 🔴 Incendie | 🔵 Eau | 🟠 RT/Risques particuliers | 🟣 CDMT | ⚫ Tiers (SMUR, EDF, GDF, Mairie, Gendarmerie...).",
-    "c": "Commandement: PRM, emplacement du PC / PCC, attribution stricte des canaux radio ANTARES tactiques/commandement/liaison.",
-    "l": "Logistique: Besoins hydrauliques précis chiffrés, norias, Soutien Sanitaire (SSSM), renforts spécialisés, renforts extérieurs (AASC).",
-    "risques": "Effectue une revue exhaustive finale selon la grille VCAPIPEMESERT. Pour chaque lettre, détermine si le risque est présent dans ton analyse globale. Écris impérativement chaque risque séparé par un symbole '|' en respectant STRICTEMENT cette nomenclature de balisage :
-- Si le risque est avéré/présent ET qu'il a été traité/pris en compte dans les objectifs (o) ou l'exécution (e), ajoute la balise '[OK]' en fin de ligne (ex: V — Victime : 2 blessés légers [OK]).
-- Si le risque est présent/avéré dans la situation mais qu'aucun objectif ou agrès n'a été affecté pour le neutraliser, ajoute la balise '[ALERT]' en fin de ligne (ex: P — Pollution : Ruissellement des eaux d'extinction [ALERT]).
-- Si le risque n'existe pas du tout sur cette intervention, écris strictement 'Néant' après les deux points (ex: R — Radiologique : Néant).
-    Génère impérativement les 13 éléments dans l'ordre exact : V, C, A, P, I, P, E, M, E, S, E, R, T.",
-    "presse": "Rédige une proposition de communication institutionnelle médias/presse structurée, factuelle et prudente, séparée par '|' avec ces 5 rubriques obligatoires : NATURE ET LOCALISATION: (type d'événement et secteur concerné) | MOYENS ENGAGÉS: (nombre de sapeurs-pompiers, volume d'engins et CIS mobilisés ou à mobiliser selon situation) | ACTIONS EN COURS: (manœuvres engagées, propagation maîtrisée ou foyer principal éteint, sans jargon tactique excessif) | BILAN HUMAIN: (chiffres factuels victimes/impliqués/blessés systématiquement qualifiés de bilan provisoire tant que l'intervention est en cours, ou bilan définitif si achevée) | CONSIGNES À LA POPULATION: (consignes immédiates de sécurité : confinement, éviter l'axe/secteur, ne pas encombrer les lignes d'urgence, respecter le périmètre)."`;
+Instructions doctrinales impératives (GDO/GNR/GTO/RNAC français) :
+- "a": Analyse détaillée et structurée : PERSONNES (risques, intoxications, dégagements, bilan à 30 min, évacuation) | ANIMAUX (risques, mise à l'abri, vétérinaire) | BIENS (structure, effondrement, propagations, fluides, réseaux) | ENVIRONNEMENT (pollutions eaux/sols/air, fumées/rejets toxiques, vent, météo, topographie).
+- "o": Hiérarchie numérique des objectifs opérationnels (maximum 4 objectifs prioritaires précis, ex: 1. Sauvegarder et prendre en charge les victimes - 2. Stopper la propagation et neutraliser le sinistre - 3. Préserver l'environnement et les biens exposés). Donne des objectifs clairs et ambitieux.
+- "i": Idée de manœuvre détaillée liée directement aux objectifs de 'o' via sous-numérotation stricte (ex: 1-1, 1-2, 2-1, 2-2). Précise le point d'effort, la chronologie tactique, la sectorisation et la manœuvre globale.
+- "e": Ordre d'exécution sectorisé précis et complet. Sépare chaque bloc par '|'. Commence chaque secteur par son titre en gras <b>SECTEUR ...</b> (ex: <b>SECTEUR SAP</b> | VSAV 1 (Action 1-1 : ...) | FPT 1 (Action 2-1 : ...)). Détaille pour chaque agrès l'action chiffrée et la mission opérationnelle précise.
+- "m": Bilan global quantitatif détaillé des engins REQUIS, classé par secteurs séparés par '|' avec chaque titre de secteur en gras <b>SECTEUR ...</b>, en appliquant STRICTEMENT les puces : 🟢 SAP | 🔴 Incendie | 🔵 Eau | 🟠 RT/Risques particuliers | 🟣 CDMT | ⚫ Tiers (SMUR, EDF, GDF, Mairie, Gendarmerie, gestionnaire voirie...). Précise les volumes/quantités.
+- "c": Commandement détaillé : PRM (localisation, accès, sécurité), emplacement du PC / PCC, chaîne de commandement, attribution précise des canaux radio ANTARES (tactiques, commandement, liaison/intendance).
+- "l": Logistique détaillée : besoins hydrauliques chiffrés (débits L/min, volumes, points d'eau, établissements), norias, Soutien Sanitaire (SSSM), renforts spécialisés (RCH, SAV, GRIMP, cynotechnique, etc.), renforts extérieurs / services publics (AASC, voirie, énergie).
+- "risques": Revue exhaustive et argumentée selon la grille VCAPIPEMESERT, séparée par '|', dans l'ordre exact V, C, A, P, I, P, E, M, E, S, E, R, T. Pour chaque lettre, donne une justification concrète liée à la situation :
+  * Si présent et traité dans 'o' ou 'e' : termine par [OK] (ex: V — Victime : 2 blessés pris en charge par VSAV [OK]).
+  * Si présent mais non encore couvert : termine par [ALERT] (ex: P — Pollution : ruissellement vers réseau pluvial sans barrage [ALERT]).
+  * Si absent : écris 'Néant' après les deux points (ex: R — Radiologique : Néant).
+- "presse": Communication médias/presse complète, claire, factuelle et prudente, séparée par '|', avec les 5 rubriques : NATURE ET LOCALISATION (...) | MOYENS ENGAGÉS (effectifs, engins, CIS) | ACTIONS EN COURS (manœuvres engagées, évolution, maîtrise) | BILAN HUMAIN (chiffres factuels toujours qualifiés de 'bilan provisoire' tant que l'intervention est en cours, ou 'bilan définitif' si achevée) | CONSIGNES À LA POPULATION (confinement, éviter l'axe/secteur, ne pas encombrer les lignes, respecter le périmètre).`;
 
     try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
+        const timeoutId = setTimeout(() => controller.abort(), 30000);
 
         const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
@@ -238,17 +240,17 @@ async function genererAnalyseOpenRouter() {
                     "openrouter/free"
                 ],
                 provider: {
-                    sort: "latency"
+                    sort: "throughput"
                 },
                 reasoning: {
                     effort: "none"
                 },
                 messages: [
                     { role: "system", content: systemPrompt },
-                    { role: "user", content: `Situation opérationnelle stricte : ${sit}` }
+                    { role: "user", content: `Situation opérationnelle détaillée : ${sit}` }
                 ],
-                temperature: 0.1,
-                max_tokens: 2200
+                temperature: 0.2,
+                max_tokens: 4000
             })
         });
 
@@ -298,8 +300,17 @@ async function genererAnalyseOpenRouter() {
                 let formattedPresse = content.replace(/\s*\|\s*/g, "<br><br>");
                 document.getElementById('txt-presse').innerHTML = formattedPresse;
             } else {
-                let formattedContent = content.replace(/ \| /g, "<br>").replace(/ - /g, "<br>").replace(/(\d+\.\s|\d+-\d+\.\s)/g, "<br>$1");
-                if (formattedContent.startsWith("<br>")) { formattedContent = formattedContent.substring(4); }
+                let formattedContent = content
+                    .replace(/\s*\|\s*/g, "<br>")
+                    .replace(/\s+-\s+/g, "<br>• ")
+                    .replace(/(\d+\.\s|\d+-\d+\.\s)/g, "<br>$1");
+
+                formattedContent = formattedContent
+                    .replace(/\*\*(SECTEUR[^*]+)\*\*/gi, "<br><br><b>$1</b>")
+                    .replace(/(<b>\s*SECTEUR[^<]+<\/b>)/gi, "<br><br>$1")
+                    .replace(/(?:^|<br>)\s*(SECTEUR\s+[A-ZÉÈÊÀÙÇ0-9\s/-]+?)(?=(?:<br>|:|\s*-|\s*\())/gi, "<br><br><b>$1</b>");
+
+                formattedContent = formattedContent.replace(/^(<br>\s*)+/i, "");
                 document.getElementById(`txt-${id}`).innerHTML = formattedContent;
             }
         });
@@ -307,7 +318,7 @@ async function genererAnalyseOpenRouter() {
     } catch (e) {
         console.error(e);
         const msgErreur = e.name === "AbortError"
-            ? "Délai dépassé (25s) : le modèle gratuit est trop lent ou saturé. Réessayez."
+            ? "Délai dépassé (30s) : le modèle gratuit est trop lent ou saturé. Réessayez."
             : e.message;
         alert("Erreur lors de l'analyse : " + msgErreur);
         SECTIONS_IDS.forEach(id => document.getElementById(`txt-${id}`).innerText = "Échec du calcul tactique.");
