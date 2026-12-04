@@ -206,8 +206,8 @@ async function genererAnalyseOpenRouter() {
     "a": "PERSONNES: (Analyse risques/intox/bilan 30min) | ANIMAUX: (Risques) | BIENS: (Effondrement, propagations, fluides) | ENVIRONNEMENT: (Pollutions, rejets toxiques, vent/météo)",
     "o": "Hiérarchie numérique des objectifs opérationnels (Limité à un maximum absolu de 4 objectifs prioritaires, ex: 1. Gérer les victimes - 2. Neutraliser l'incendie). Fixe des buts tactiques clairs.",
     "i": "Idée de manœuvre liée directement aux objectifs de 'o' via sous-numérotation stricte (ex: 1-1, 1-2, 2-1). Précise le point d'effort.",
-    "e": "Ordre d'exécution sectorisé précis. Divise la manœuvre par Secteurs séparés par '|', en écrivant chaque titre de secteur en gras avec <b>...</b> (ex: <b>SECTEUR SAP</b> | VSAV 1 (Action 1-1 : Bilan victime) | <b>SECTEUR INCENDIE</b> | FPT 1 (Action 2-1 : Extinction)). Pour chaque secteur, attribue les AGRES nécessaires en combinant l'action chiffrée ET sa mission explicite concise entre parenthèses.",
-    "m": "Dresse le bilan global quantitatif des engins REQUIS classés par secteurs séparés par '|', en écrivant chaque titre de secteur en gras avec <b>...</b>, et en appliquant STRICTEMENT le code couleur suivant sous forme de puces émojis : 🟢 SAP | 🔴 Incendie | 🔵 Eau | 🟠 RT/Risques particuliers | 🟣 CDMT | ⚫ Tiers (SMUR, EDF, GDF, Mairie, Gendarmerie...).",
+    "e": "Ordre d'exécution sectorisé précis. Divise la manœuvre par Secteurs (ex: SECTEUR SAP, SECTEUR INCENDIE). Pour chaque secteur, attribue les AGRES nécessaires en combinant l'action chiffrée ET sa mission explicite concise entre parenthèses (ex: VSAV 1 (Action 1-1 : Bilan victime)).",
+    "m": "Dresse le bilan global quantitatif des engins REQUIS classés par secteurs, en appliquant STRICTEMENT le code couleur suivant sous forme de puces émojis : 🟢 SAP | 🔴 Incendie | 🔵 Eau | 🟠 RT/Risques particuliers | 🟣 CDMT | ⚫ Tiers (SMUR, EDF, GDF, Mairie, Gendarmerie...).",
     "c": "Commandement: PRM, emplacement du PC / PCC, attribution stricte des canaux radio ANTARES tactiques/commandement/liaison.",
     "l": "Logistique: Besoins hydrauliques précis chiffrés, norias, Soutien Sanitaire (SSSM), renforts spécialisés, renforts extérieurs (AASC).",
     "risques": "Effectue une revue exhaustive finale selon la grille VCAPIPEMESERT. Pour chaque lettre, détermine si le risque est présent dans ton analyse globale. Écris impérativement chaque risque séparé par un symbole '|' en respectant STRICTEMENT cette nomenclature de balisage :
@@ -298,19 +298,8 @@ async function genererAnalyseOpenRouter() {
                 let formattedPresse = content.replace(/\s*\|\s*/g, "<br><br>");
                 document.getElementById('txt-presse').innerHTML = formattedPresse;
             } else {
-                let formattedContent = content
-                    .replace(/\s*\|\s*/g, "<br>")
-                    .replace(/ - /g, "<br>")
-                    .replace(/(\d+\.\s|\d+-\d+\.\s)/g, "<br>$1");
-
-                // Force un retour à la ligne et un léger espace avant tout secteur (ex: SECTEUR INCENDIE ou **SECTEUR ...** ou <b>SECTEUR ...</b>)
-                formattedContent = formattedContent
-                    .replace(/\*\*(SECTEUR[^*]+)\*\*/gi, "<br><b>$1</b>")
-                    .replace(/(<b>\s*SECTEUR[^<]+<\/b>)/gi, "<br>$1")
-                    .replace(/(?:^|<br>)\s*(SECTEUR\s+[A-ZÉÈÊÀÙÇ0-9\s/-]+?)(?=(?:<br>|:|\s*-|\s*\())/gi, "<br><b>$1</b>");
-
-                // Nettoie les éventuels doubles <br> en début de bloc
-                formattedContent = formattedContent.replace(/^(<br>\s*)+/i, "");
+                let formattedContent = content.replace(/ \| /g, "<br>").replace(/ - /g, "<br>").replace(/(\d+\.\s|\d+-\d+\.\s)/g, "<br>$1");
+                if (formattedContent.startsWith("<br>")) { formattedContent = formattedContent.substring(4); }
                 document.getElementById(`txt-${id}`).innerHTML = formattedContent;
             }
         });
