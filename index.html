@@ -198,7 +198,7 @@ async function genererAnalyseOpenRouter() {
     const ids = ['a', 'o', 'i', 'e', 'm', 'c', 'l', 'risques'];
     ids.forEach(id => document.getElementById(`txt-${id}`).innerHTML = "<span class='loading'>Doctrine en cours d'application...</span>");
 
-    const systemPrompt = `Tu es un automate de commandement tactique pour les sapeurs-pompiers français (niveau Chef de Colonne / GOC 4). Tu analyses la situation opérationnelle et génères UNIQUEMENT un objet JSON valide (sans texte avant ni après, sans balises markdown) contenant exactement 8 clés : "a", "o", "i", "e", "m", "c", "l", "risques". Les valeurs sont des chaînes simples sans guillemets internes non échappés et sans saut de ligne réel (\\n). Reste extrêmement technique, concis et militaire.
+    const systemPrompt = `Tu es un automate de commandement tactique pour les sapeurs-pompiers français (niveau Chef de Colonne / GOC 4). Tu analyses la situation opérationnelle et génères UNIQUEMENT un objet JSON valide (sans texte avant ni après, sans balises markdown) contenant exactement 8 clés : "a", "o", "i", "e", "m", "c", "l", "risques". Les valeurs sont des chaînes simples sans guillemets doubles internes (utilise des apostrophes ' ou guillemets simples) et sans saut de ligne réel (utilise \\n ou le séparateur |). Reste extrêmement technique, concis et militaire.
 
     Instructions doctrinales impératives (GDO/GNR/GTO/RNAC français) :
     "a": "PERSONNES: (Analyse risques/intox/bilan 30min) | ANIMAUX: (Risques) | BIENS: (Effondrement, propagations, fluides) | ENVIRONNEMENT: (Pollutions, rejets toxiques, vent/météo)",
@@ -208,15 +208,19 @@ async function genererAnalyseOpenRouter() {
     "m": "Dresse le bilan global quantitatif des engins REQUIS classés par secteurs, en appliquant STRICTEMENT le code couleur suivant sous forme de puces émojis : 🟢 SAP | 🔴 Incendie | 🔵 Eau | 🟠 RT/Risques particuliers | 🟣 CDMT | ⚫ Tiers (SMUR, EDF, GDF, Mairie, Gendarmerie...).",
     "c": "Commandement: PRM, emplacement du PC / PCC, attribution stricte des canaux radio ANTARES tactiques/commandement/liaison.",
     "l": "Logistique: Besoins hydrauliques précis chiffrés, norias, Soutien Sanitaire (SSSM), renforts spécialisés, renforts extérieurs (AASC).",
-    "risques": "Effectue une revue exhaustive finale selon la grille VCAPIPEMESERT. Pour chaque lettre, détermine si le risque est présent dans ton analyse globale. Écris impérativement chaque risque sur une nouvelle ligne (ou séparé par un symbole '|') en respectant STRICTEMENT cette nomenclature de balisage :
+    "risques": "Effectue une revue exhaustive finale selon la grille VCAPIPEMESERT. Pour chaque lettre, détermine si le risque est présent dans ton analyse globale. Écris impérativement chaque risque séparé par un symbole '|' en respectant STRICTEMENT cette nomenclature de balisage :
 - Si le risque est avéré/présent ET qu'il a été traité/pris en compte dans les objectifs (o) ou l'exécution (e), ajoute la balise '[OK]' en fin de ligne (ex: V — Victime : 2 blessés légers [OK]).
 - Si le risque est présent/avéré dans la situation mais qu'aucun objectif ou agrès n'a été affecté pour le neutraliser, ajoute la balise '[ALERT]' en fin de ligne (ex: P — Pollution : Ruissellement des eaux d'extinction [ALERT]).
 - Si le risque n'existe pas du tout sur cette intervention, écris strictement 'Néant' après les deux points (ex: R — Radiologique : Néant).
-    Génère impérativement les 13 lignes dans l'ordre exact : V, C, A, P, I, P, E, M, E, S, E, R, T.";`;
+    Génère impérativement les 13 éléments dans l'ordre exact : V, C, A, P, I, P, E, M, E, S, E, R, T.";`;
 
     try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 25000); // Coupe au bout de 25s si un modèle gratuit traîne
+
         const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
+            signal: controller.signal,
             headers: {
                 "Authorization": `Bearer ${key}`,
                 "Content-Type": "application/json",
@@ -224,20 +228,28 @@ async function genererAnalyseOpenRouter() {
                 "X-Title": "Tactique GOC4"
             },
             body: JSON.stringify({
-                model: "openrouter/free",
+                model: "nvidia/nemotron-3.5-lightning:free",
                 models: [
-                    "openrouter/free",
+                    "nvidia/nemotron-3.5-lightning:free",
                     "google/gemma-4-31b-it:free",
-                    "nvidia/nemotron-3.5-lightning:free"
+                    "openrouter/free"
                 ],
+                provider: {
+                    sort: "latency"
+                },
+                reasoning: {
+                    effort: "none"
+                },
                 messages: [
                     { role: "system", content: systemPrompt },
                     { role: "user", content: `Situation opérationnelle stricte : ${sit}` }
                 ],
                 temperature: 0.1,
-                max_tokens: 2500
+                max_tokens: 1800
             })
         });
+
+        clearTimeout(timeoutId);
 
         if (!response.ok) {
             const errData = await response.json().catch(() => ({}));
@@ -245,15 +257,8 @@ async function genererAnalyseOpenRouter() {
         }
 
         const data = await response.json();
-        console.log("Réponse brute OpenRouter :", data);
-
         const msg = data?.choices?.[0]?.message || {};
-        let rawContent = (
-            msg.content ||
-            msg.reasoning ||
-            msg.reasoning_content ||
-            ""
-        ).trim();
+        let rawContent = (msg.content || "").trim();
 
         rawContent = rawContent
             .replace(/^```json\s*/i, "")
@@ -268,13 +273,22 @@ async function genererAnalyseOpenRouter() {
         }
 
         if (!rawContent) {
-            throw new Error("Le modèle gratuit a renvoyé une réponse vide. Réessayez dans quelques secondes.");
+            throw new Error("Réponse vide du modèle. Réessayez.");
         }
 
-        const json = JSON.parse(rawContent);
+        let json;
+        try {
+            json = JSON.parse(rawContent);
+        } catch (parseErr) {
+            // Tente de réparer les sauts de ligne réels à l'intérieur d'une chaîne JSON
+            const repaired = rawContent.replace(/\r?\n/g, "\\n");
+            console.warn("JSON brut non valide, tentative de réparation :", rawContent);
+            json = JSON.parse(repaired);
+        }
 
         ids.forEach(id => {
             let content = typeof json[id] === 'object' ? JSON.stringify(json[id]) : (json[id] || "Donnée indisponible.");
+            content = String(content).replace(/\\n/g, "<br>");
             
             if (id === 'risques') {
                 document.getElementById('txt-risques').innerHTML = parseAndColorizeRisks(content);
@@ -287,7 +301,10 @@ async function genererAnalyseOpenRouter() {
 
     } catch (e) {
         console.error(e);
-        alert("Erreur lors de l'analyse : " + e.message);
+        const msgErreur = e.name === "AbortError"
+            ? "Délai dépassé (25s) : le modèle gratuit est trop lent ou saturé. Réessayez."
+            : e.message;
+        alert("Erreur lors de l'analyse : " + msgErreur);
         ids.forEach(id => document.getElementById(`txt-${id}`).innerText = "Échec du calcul tactique.");
     }
 }
